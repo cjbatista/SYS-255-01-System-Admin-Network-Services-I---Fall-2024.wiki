@@ -220,11 +220,39 @@ openssl s_client -connect localhost:30001
 
 Bandit Level 16 → 17
 kSkv...
-nmap -p- localhost
 
-cd /etc/bandit_pass
+nmap -p 31000-32000 localhost
+openssl s_client -quiet -connect localhost:31790
+[paste the current password]
+
+mkdir /tmp/random_sshkey
+cd /tmp/random_sshkey
 ls
-cat bandit16
-nclocalhost 30000
-password i kSkv...
-openssl s_client -connect localhost:31790 -ign_eof
+chmod 400 private.key
+ssh -p 2220 -i private.key bandit17@localhost
+
+Bandit Level 17 → 18
+
+cat /etc/bandit_pass/bandit17
+ls
+diff passwords.old passwords.new
+
+Bandit Level 18 → 19
+ssh -p 2220 bandit18@bandit.lab.overthewire.org cat readme
+enter pass:
+Bandit Level 19 → 20
+./bandit20-do cat /etc/bandit_pass/bandit20
+
+Bandit Level 20 → 21
+
+nc -v -l -p 12345
+enter pass:
+
+open new terminal
+bandit20@bandit.lab.overthewire.org
+./suconnect 12345
+sends passward
+
+
+
+
