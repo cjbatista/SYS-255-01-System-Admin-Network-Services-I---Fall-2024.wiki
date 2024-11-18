@@ -202,18 +202,11 @@ The password for the next level is stored in ~/sshkey.private. Use this SSH priv
 
 Steps:
 View the private key:
-bash
-Copy code
-cat sshkey.private
-Set appropriate permissions for the key:
-bash
-Copy code
-chmod 600 sshkey.private
-Use the key to SSH into Level 14:
 
-cat sshkey.private
+ls -l
+ssh -p 2220 -i sshkey.private bandit14@localhost
+cat /etc/bandit_pass/bandit14
 
-ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220
 
 Bandit Level 14 → 15
 
@@ -231,7 +224,7 @@ nmap -p- localhost
 
 cd /etc/bandit_pass
 ls
-cat bandit14
+cat bandit16
 nclocalhost 30000
 password i kSkv...
 openssl s_client -connect localhost:31790 -ign_eof
